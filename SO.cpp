@@ -8,21 +8,17 @@ using namespace std;
 
 
 
-void criarTamanhoMatriz(int* linha, int* coluna){
-
-    int linhaMatriz;
-    int colunaMatriz;
+void criarTamanhoMatriz(int &linha, int &coluna, ofstream &arquivo){
 
     cout << "Digite a linha: "<< endl;
     
-    cin >> linhaMatriz;
-
-    *linha = linhaMatriz;
+    cin >> linha;
 
     cout << "Digite a coluna: " << endl;
-    cin >> colunaMatriz;
 
-    *coluna = colunaMatriz;
+    cin >> coluna;
+
+    arquivo << linha << " " << coluna << "\n";
     
 }
 
@@ -97,7 +93,7 @@ void multiplicarMatriz(vector<vector<int>> &matriz1, vector<vector<int>> &matriz
             arquivo_resultado_matriz << "c" << i+1 << j+1 << " " << matriz_resultado[i][j] << "\n";
 
         }
-        //animacaoCalculando();
+        
     }
     
     arquivo_resultado_matriz << duracao << "\n";
@@ -117,7 +113,7 @@ int main() {
     int coluna_matriz_1 = 0;
 
     //Criando matriz1
-    criarTamanhoMatriz(&linha_matriz_1,&coluna_matriz_1);
+    criarTamanhoMatriz(linha_matriz_1,coluna_matriz_1,arquivo_matriz_1);
     //arquivo_matriz_1 << linha << " " << coluna << "\n";
     criarArquivoMatriz(arquivo_matriz_1,linha_matriz_1,coluna_matriz_1);
    
@@ -139,7 +135,7 @@ int main() {
     int coluna_matriz_2 = 0;
 
     //criando arquivo 2
-    criarTamanhoMatriz(&linha_matriz_2,&coluna_matriz_2);
+    criarTamanhoMatriz(linha_matriz_2,coluna_matriz_2, arquivo_matriz_2);
 
     criarArquivoMatriz(arquivo_matriz_2,linha_matriz_2,coluna_matriz_2);
 
