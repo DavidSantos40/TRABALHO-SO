@@ -71,7 +71,7 @@ void multiplicarParteMatriz(int id_thread, int inicio, int fim, const vector<vec
 
 }
 
-int main(int arg, int* kgv){
+int main(int argc, char* argv){
 
 
 
