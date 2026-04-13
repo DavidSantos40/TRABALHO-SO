@@ -59,8 +59,9 @@ void multiplicarParteMatriz(int id_thread, int inicio, int fim, const vector<vec
         for (int j = 0; j < coluna_matriz_2; j++) {
                         
             arquivo_resultado_matriz << "c" << i+1 << j+1 << " " << matriz_resultado[i - inicio][j] << "\n";
-            
+
         }
 
     }
+}
 
