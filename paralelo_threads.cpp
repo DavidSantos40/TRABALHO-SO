@@ -2,8 +2,8 @@
 #include <fstream> 
 #include <vector>
 #include <chrono>
-#include <thread> // Biblioteca essencial para usar Threads
-#include <string> // Para manipular o nome do arquivo
+#include <thread> //biblioteca para uso de implementação
+#include <string> 
 
 using namespace std;
 
@@ -63,5 +63,22 @@ void multiplicarParteMatriz(int id_thread, int inicio, int fim, const vector<vec
         }
 
     }
+
+    arquivo_resultado_matriz << duracao << "\n";
+    arquivo_resultado_matriz.close();
+
+    cout << "Thread " << id_thread << " terminou em " << duracao << " ms" << endl;
+
 }
 
+int main(int arg, int* kgv){
+
+
+
+
+
+
+
+
+    return 0;
+}
