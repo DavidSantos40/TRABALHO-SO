@@ -6,35 +6,49 @@
 
 using namespace std;
 
-void carregarMatriz(ifstream &arquivo, vector<vector<int>> &matriz, int &linha, int &coluna) {
+// Puxando os dados do txt e jogando direto no vector alocado na memoria;
+// Neste caso, to passando tudo por referencia pra evitar copias pesadas;
+// Isso faz com que a gente poupe muita RAM na hora de carregar os arquivos;
+void carregarMatriz(ifstream &arquivo_, vector<vector<int>> &matriz_, int &linha_, int &coluna_) {
 
-    for (int i = 0; i < linha; i++) {
+    for (int i_ = 0; i_ < linha_; i_++) {
 
-        for (int j = 0; j < coluna; j++) {
+        for (int j_ = 0; j_ < coluna_; j_++) {
 
-            arquivo >> matriz[i][j]; 
+            // Lendo valor por valor do txt;
+            // Neste caso, o cursor do arquivo vai andando sozinho;
+            // Isso faz com que a matriz fique preenchida certinha na ordem;
+            arquivo_ >> matriz_[i_][j_]; 
 
         }
 
     }
 }
 
-
-void multiplicarMatriz(vector<vector<int>> &matriz1, vector<vector<int>> &matriz2, int linha_matriz_1, int coluna_matriz_1, int linha_matriz_2, int coluna_matriz_2) {
+// Funcao principal que vai rodar o calculo da matriz inteira de forma sequencial;
+// Neste caso, ela nao divide o trabalho e faz tudo de uma vez so no mesmo processador;
+// Isso faz com que o programa seja mais simples mas demore mais em matrizes gigantes;
+void multiplicarMatriz(vector<vector<int>> &matriz1_, vector<vector<int>> &matriz2_, int linha_matriz_1_, int coluna_matriz_1_, int linha_matriz_2_, int coluna_matriz_2_) {
     
-    vector<vector<int>> matriz_resultado(linha_matriz_1, vector<int>(coluna_matriz_2, 0));
+    // Criando a matriz que vai guardar o resultado final do calculo;
+    // Neste caso, ela ja nasce zerada pra gente poder somar os produtos depois;
+    // Isso faz com que a gente nao pegue lixo de memoria;
+    vector<vector<int>> matriz_resultado(linha_matriz_1_, vector<int>(coluna_matriz_2_, 0));
 
-    
-    auto inicio = chrono::high_resolution_clock::now();
+    // Iniciando o cronometro pra ver quanto tempo a CPU vai sofrer calculando isso;
+    auto inicio_ = chrono::high_resolution_clock::now();
 
-    
-    for (int i = 0; i < linha_matriz_1; i++) {
+    // Loop triplo para fazer a multiplicacao de matriz classica;
+    for (int i_ = 0; i_ < linha_matriz_1_; i_++) {
 
-        for (int j = 0; j < coluna_matriz_2; j++) {
+        for (int j_ = 0; j_ < coluna_matriz_2_; j_++) {
 
-            for (int k = 0; k < coluna_matriz_1; k++) {
+            for (int k = 0; k < coluna_matriz_1_; k++) {
 
-                matriz_resultado[i][j] += matriz1[i][k] * matriz2[k][j];
+                // Calculando o produto escalar padrao da multiplicacao;
+                // Neste caso, acumulo o valor direto na posicao correta do resultado;
+                // Isso faz com que a conta feche direitinho iterando pelas colunas e linhas;
+                matriz_resultado[i_][j_] += matriz1_[i_][k] * matriz2_[k][j_];
 
             }
 
@@ -42,59 +56,78 @@ void multiplicarMatriz(vector<vector<int>> &matriz1, vector<vector<int>> &matriz
 
     }
 
+    // Parando o relogio assim que acaba o calculo pesado;
+    auto fim_ = chrono::high_resolution_clock::now();
     
-    auto fim = chrono::high_resolution_clock::now();
-    
-    auto duracao = chrono::duration_cast<chrono::milliseconds>(fim - inicio).count();
+    // Convertendo o tempo que passou pra milissegundos pra bater com o roteiro;
+    auto duracao_ = chrono::duration_cast<chrono::milliseconds>(fim_ - inicio_).count();
 
-    ofstream arquivo_resultado_matriz("resultado_multiplicação_matriz.txt");
+    // Montando o arquivo de saida fixo pro modo sequencial;
+    ofstream arquivo_resultado_matriz_("resultado_sequencial.txt");
 
-    arquivo_resultado_matriz << linha_matriz_1 << " " << coluna_matriz_2 << "\n";
+    // Gravando o cabecalho que o professor pediu no roteiro;
+    // Neste caso, passamos as dimensoes totais da matriz que foi calculada;
+    // Isso faz com que o resultado possa ser validado depois;
+    arquivo_resultado_matriz_ << linha_matriz_1_ << " " << coluna_matriz_2_ << "\n";
 
-    for (int i = 0; i < linha_matriz_1; i++) {
+    for (int i_ = 0; i_ < linha_matriz_1_; i_++) {
 
-        for (int j = 0; j < coluna_matriz_2; j++) {
-           
-            arquivo_resultado_matriz << "c" << i+1 << j+1 << " " << matriz_resultado[i][j] << "\n";
+        for (int j_ = 0; j_ < coluna_matriz_2_; j_++) {
+
+            // Escrevendo o c[linha][coluna] com indice comecando em 1;
+            // Neste caso, eu somo +1 no i_ e no j_ so pra formatar a saida pro txt;
+            arquivo_resultado_matriz_ << "c" << i_+1 << j_+1 << " " << matriz_resultado[i_][j_] << "\n";
 
         }
         
     }
     
-    arquivo_resultado_matriz << duracao << "\n";
+    // Gravando o tempo total na ultima linha do arquivo;
+    arquivo_resultado_matriz_ << duracao_ << "\n";
 
-    arquivo_resultado_matriz.close();
+    arquivo_resultado_matriz_.close();
 
-    cout << "Multiplicação feita\nTempo em ms: " << duracao << " ms" << endl;
+    // Imprimindo na tela pra saber que o PC terminou o trabalho;
+    cout << "Multiplicação feita\nTempo em ms: " << duracao_ << " ms" << endl;
 }
 
 int main() {
 
+    // Abrindo a primeira matriz pra leitura do disco;
     ifstream arquivo_matriz1("matriz1.txt");
 
-    int linha_matriz_1;
-    int coluna_matriz_1;
+    int linha_matriz_1_;
+    int coluna_matriz_1_;
 
-    arquivo_matriz1 >> linha_matriz_1 >> coluna_matriz_1;
+    // Pegando a primeira linha pra saber as dimensoes;
+    arquivo_matriz1 >> linha_matriz_1_ >> coluna_matriz_1_;
 
-    vector<vector<int>> matriz_1(linha_matriz_1, vector<int>(coluna_matriz_1));
+    // Criando o espaco em memoria pra primeira matriz;
+    // Neste caso, o vector gerencia a memoria sozinho de forma tranquila;
+    // Isso faz com que a gente nao precise usar alocacao manual;
+    vector<vector<int>> matriz_1_(linha_matriz_1_, vector<int>(coluna_matriz_1_));
 
-    carregarMatriz(arquivo_matriz1,matriz_1,linha_matriz_1,coluna_matriz_1);
+    // Chamando a funcao pra preencher a matriz com os dados lidos;
+    carregarMatriz(arquivo_matriz1,matriz_1_,linha_matriz_1_,coluna_matriz_1_);
 
 
-    
-    ifstream arquivo_matriz2("matriz2.txt");
+    // Criando o espaco em memoria pra primeira matriz;
+    ifstream arquivo_matriz2_("matriz2.txt");
 
-    int linha_matriz_2;
-    int coluna_matriz_2;
+    int linha_matriz_2_;
+    int coluna_matriz_2_;
 
-    arquivo_matriz2>> linha_matriz_2 >> coluna_matriz_2;
+    arquivo_matriz2_>> linha_matriz_2_ >> coluna_matriz_2_;
 
-    vector<vector<int>> matriz_2(linha_matriz_2, vector<int>(coluna_matriz_2));
+    // Criando o espaco em memoria pra segunda matriz;
+    vector<vector<int>> matriz_2_(linha_matriz_2_, vector<int>(coluna_matriz_2_));
 
-    carregarMatriz(arquivo_matriz2,matriz_2,linha_matriz_2,coluna_matriz_2);
+    carregarMatriz(arquivo_matriz2_,matriz_2_,linha_matriz_2_,coluna_matriz_2_);
 
-    multiplicarMatriz(matriz_1,matriz_2,linha_matriz_1,coluna_matriz_1,linha_matriz_2,coluna_matriz_2);
+    // Mandando a "bucha" pesada pra funcão resolver;
+    // Neste caso, eu passo tudo que ela precisa pra rodar de uma vez;
+    // Neste caso, ela vai realizar a multiplicação nos elementos dentro da matriz;
+    multiplicarMatriz(matriz_1_,matriz_2_,linha_matriz_1_,coluna_matriz_1_,linha_matriz_2_,coluna_matriz_2_);
 
     return 0;
 }
